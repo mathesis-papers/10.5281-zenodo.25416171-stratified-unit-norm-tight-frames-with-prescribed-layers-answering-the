@@ -5,13 +5,15 @@
 We answer Problem 4.3 of Brinkley, Fickus, Jasper, and Mixon (arXiv:2610.05302v1, p. 24) affirmatively by perturbing a stack of permuted frames. For every N ≥ D > 1, stratified unit norm tight frames exist over both fields for all sufficiently large layer counts. For 2 ≤ D ≤ N−2, put m=N(N−3)/2. Using Kane’s design theorem, we show that any s prescribed layers extend to every total count R ≥ m²+(m+1)s.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25416172](https://doi.org/10.5281/zenodo.25416172)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25416171](https://doi.org/10.5281/zenodo.25416171)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [brinkley-fickus-jasper-mixon-2026-suntf-problem-43](https://mathesis-omega-research.apps.chrono-ai.fun/papers/brinkley-fickus-jasper-mixon-2026-suntf-problem-43?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Stratified unit norm tight frames with prescribed layers: Answering the layer-count problem of Brinkley, Fickus, Jasper, and Mixon. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/brinkley-fickus-jasper-mixon-2026-suntf-problem-43?version=1
+Haobo Ma, Wenlin Zhang (2026). Stratified unit norm tight frames with prescribed layers: Answering the layer-count problem of Brinkley, Fickus, Jasper, and Mixon. Mathesis, version 1. https://doi.org/10.5281/zenodo.25416172
 
 ## Statement progress
 
