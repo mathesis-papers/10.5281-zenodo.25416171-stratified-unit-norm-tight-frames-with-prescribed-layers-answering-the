@@ -1,0 +1,292 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Stratified unit norm tight frames with prescribed layers},pdfauthor={Haobo Ma and Wenlin Zhang},pdfsubject={Stratified unit norm tight frames, CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Stratified unit norm tight frames with prescribed layers\\[0.3em]
+\large Answering the layer-count problem of Brinkley, Fickus, Jasper, and Mixon}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer Problem~4.3 of Brinkley, Fickus, Jasper, and Mixon
+(arXiv:2610.05302v1, p.~24) affirmatively by perturbing a stack of
+permuted frames. For every $N\ge D>1$, stratified unit norm tight frames
+exist over both fields for all sufficiently large layer counts.
+For $2\le D\le N-2$, put $m=N(N-3)/2$. Using Kane's design theorem,
+we show that any $s$ prescribed layers extend to every total count
+$R\ge m^2+(m+1)s$.
+\end{abstract}
+
+\section{The layer-count problem}
+Let $\mathbb F$ be $\mathbb R$ or $\mathbb C$ and $N\ge D>1$ be integers.
+A unit norm tight frame $A$ consists of $N$ unit columns $a_i\in\mathbb F^D$
+with $\sum_i a_i a_i^*=(N/D)I_D$. A stack of $R$ such frames is
+\emph{stratified} if the average squared inner product for distinct
+labels is independent of the pair \cite[Definition~3.2, p.~9]{bfjm}.
+We allow repeated layers, as in \cite[Example~4.4, p.~24]{bfjm}.
+
+Taking all $N!$ permutations of a frame gives one such stack.
+Concatenation then gives every multiple of $N!$
+\cite[Theorem~4.1(d,e), p.~22]{bfjm}. For a prime power $N$, the authors
+obtain every positive $R\ge(N-2)(N-1)$ over $\mathbb C$, and also over
+$\mathbb R$ when $D$ or $N$ is odd \cite[Corollary~4.11, p.~31]{bfjm}.
+We remove the arithmetic restrictions. The first proof explains how to
+absorb every remainder modulo $N!$. The second gives a polynomial
+bound even when some layers are fixed in advance.
+
+\begin{theorem}\label{thm:main}
+Let $N\ge D>1$ be integers. There is a positive integer $R_0(D,N)$ such
+that for every integer $R\ge R_0(D,N)$ there are $R$ real unit norm tight
+frames $(a_{r,i})_{i=1}^{N}$ in dimension $D$ satisfying
+\[
+  \frac{1}{R}\sum_{r=1}^R |\langle a_{r,i},a_{r,j}\rangle|^2
+       =\frac{N-D}{D(N-1)}\qquad(i\ne j).
+\]
+The same threshold works over $\mathbb C$.
+\end{theorem}
+
+\subsection{Centered squared inner products}
+Put $c=(N-D)/(D(N-1))$. For a frame $A$, write $x(A)$ for the vector on
+the unordered pairs of $[N]=\{1,\ldots,N\}$ with coordinates
+$x(A)_{ij}=|\langle a_i,a_j\rangle|^2-c$. Its row sums vanish because
+$\sum_{j=1}^N |\langle a_i,a_j\rangle|^2=N/D$ and the diagonal term is $1$.
+In particular $c$ is forced in any stratified stack. Let
+\[
+ W=\Bigl\{w\in\mathbb R^{\binom N2}:\ \sum_{j\ne i} w_{ij}=0
+                \ \text{for each }i\Bigr\},
+\]
+using $w_{ji}=w_{ij}$. Permutations act by relabeling columns. The sum of all permutations of any $w\in W$ is
+zero. Its coordinates are equal by transitivity and its row sums vanish.
+
+The next fact is the degree-two case of the irreducibility of harmonic
+multilinear polynomials on a slice \cite[\S9.1, p.~40]{fm}. Indeed,
+$\sum_{i<j}w_{ij}z_i z_j$ is killed by $\sum_i\partial_{z_i}$ precisely
+when the row sums vanish, and evaluation on binary vectors of weight two
+recovers $w$. We give an elementary proof.
+
+\begin{lemma}\label{lem:span}
+For $N\ge4$, the permutations of any nonzero $w\in W$ span $W$.
+\end{lemma}
+\begin{proof}
+For distinct $i,j,k,\ell$, set
+$\Delta_{ijk\ell}=w_{ij}-w_{i\ell}-w_{kj}+w_{k\ell}$. For fixed $i,j$,
+sum over ordered distinct $k,\ell$ outside $\{i,j\}$. The row sums give
+\begin{equation}\label{eq:sum}
+  \sum_{k,\ell}\Delta_{ijk\ell}
+   =\big[(N-2)(N-3)+2(N-3)+2\big]w_{ij}
+   =(N-1)(N-2)w_{ij}.
+\end{equation}
+Indeed each subtractive term sums to $(N-3)w_{ij}$. The sum of
+$w_{k\ell}$ over the remaining ordered pairs is $2w_{ij}$, obtained by
+subtracting the terms incident to $i$ or $j$ from the zero total sum.
+
+Some $\Delta_{ijk\ell}$ is nonzero. Applying $(I-(ik))(I-(j\ell))$
+to $w$, with the transpositions acting on labels, gives
+$\Delta_{ijk\ell}(e_{ij}-e_{i\ell}-e_{kj}+e_{k\ell})$, where $e_{ij}$
+is a coordinate vector on the unordered pairs. Only edges between
+$\{i,k\}$ and $\{j,\ell\}$ survive the two differences. Thus the
+permutation span contains all permutations of this quadrilateral
+vector. They lie in $W$. A $u\in W$ orthogonal to all of them has all its
+quadrilateral differences zero, hence is zero by \eqref{eq:sum}.
+\end{proof}
+
+\subsection{Perturbing the permutation stack}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First assume $2\le D\le N/2$. We construct a smooth path $A(t)$ of real
+unit norm tight frames whose centered profile has nonzero derivative.
+Let $B$ be a real unit norm tight frame of $b=N-D$ columns in dimension
+$D$. If $b=D$, take an orthonormal basis. If $b>D$, use $\lfloor D/2\rfloor$
+sine--cosine pairs of the real orthonormal Fourier rows of length $b$,
+with the constant row added when $D$ is odd. There are
+$\lfloor(b-1)/2\rfloor$ such pairs, so the choice is possible. A pair
+contributes $2/b$ to each squared column norm and the constant row
+contributes $1/b$. The resulting $D$ orthonormal rows have squared
+column norms $D/b$. Scaling by $\sqrt{b/D}$ gives $B$.
+
+Rotate $B$ so its first vector is $(e_1+e_2)/\sqrt2$, where here $e_i$ are
+the usual basis vectors of $\mathbb R^D$. Concatenate it with an
+orthonormal basis whose first two vectors are rotated by $t$ in their
+plane. This gives $A(t)$, since the frame operators of the two parts
+sum to $(1+b/D)I_D$. The squared inner product between the first vector
+of the rotating basis and the first vector of $B$ is
+$\cos^2(t-\pi/4)$, with derivative $1$ at $0$. Thus
+$v=\left.\frac{d}{dt}x(A(t))\right|_{t=0}$ is a nonzero element of $W$.
+
+Let $M=N!$. For each permutation $\sigma$ choose its own angle
+$t_\sigma$ and form the $M$-layer sum
+$F((t_\sigma)_\sigma)=\sum_\sigma\sigma x(A(t_\sigma))$.
+At zero this is $0$, and the derivative columns are $\sigma v$. By
+Lemma~\ref{lem:span} a subset of these columns is a basis of $W$.
+Set all other angles to zero. The inverse function theorem on this
+coordinate subspace implies that attainable sums from $M$ layers
+contain a ball of some radius $\epsilon>0$ about zero in $W$.
+
+Write $R=kM+r$ with $0\le r<M$. Take $r$ copies of $A(0)$. Choose a positive
+integer $K$ with $(M-1)\|x(A(0))\|/K<\epsilon$. If $k\ge K$, each of $k$
+blocks of $M$ layers can realize the sum $-r x(A(0))/k$ by the ball
+property. Together the layers sum to zero in $W$, as required.
+
+If $N/2<D\le N-2$, set $d=N-D$. The result for dimension $d$ applies.
+The Gram matrix of each of its real layers is $(N/d)P$ for a real rank-$d$
+orthogonal projection $P$ with diagonal $d/N$. The matrix
+$(N/D)(I-P)$ is the Gram matrix of a real unit norm tight frame in
+dimension $D$, by taking orthonormal rows spanning the range of $I-P$
+and scaling them by $\sqrt{N/D}$. Squared off-diagonal entries are
+multiplied by $(d/D)^2$, which preserves the equality of the averages.
+
+If $N=D$, an orthonormal basis gives a stratified stack with one layer.
+If $N=D+1$, the scaled projection $(N/D)(I-\mathbf{1}\mathbf{1}^{\mathsf T}/N)$
+gives the regular simplex and also provides a stratified stack with one
+layer. Repeating either layer gives any positive layer count. Finally,
+view the real vectors in $\mathbb C^D$. Their frame operator and squared
+inner products are unchanged, giving the same threshold.
+\end{proof}
+
+\section{Completing prescribed layers}
+\begin{theorem}\label{thm:completion}
+Suppose $2\le D\le N-2$ and set $m=N(N-3)/2$. Over either field, any
+$s\ge0$ prescribed unit norm tight frames extend to a stratified stack
+of every integer size $R\ge m^2+(m+1)s$.
+\end{theorem}
+\begin{proof}
+Let $X$ be the space of ordered unit norm tight frames over the chosen
+field. It is nonempty by the preceding construction, compact by its defining
+equations on a product of spheres, and path connected by Cahill, Mixon,
+and Strawn \cite[Theorems~1.1--1.2, p.~2]{cms}.
+We use the vector $x(A)\in W$ from the first proof. The $N$ row constraints
+are independent since a dependence requires coefficients satisfying
+$u_i+u_j=0$ for every pair, which forces all of them to vanish.
+Thus $\dim W=m$.
+
+Average the permutation action on $W$ over all $(N-1)$-cycles, each
+fixing one label. The resulting operator $T$ is self-adjoint since
+inverses occur equally often, and commutes with every permutation.
+Each eigenspace is invariant, so Lemma~\ref{lem:span} makes $T$ scalar.
+On the full edge space each cycle has trace zero since it fixes no
+unordered pair. On the quotient by $W$, identified via row sums with
+the label space $\mathbb R^N$, its trace is one. Subtraction gives
+$\operatorname{tr}(T)=-1$ on $W$. In particular,
+\begin{equation}\label{eq:cycle}
+  \operatorname{avg}_{\sigma\text{ an }(N-1)\text{-cycle}}
+           x(\sigma A)=-x(A)/m .
+\end{equation}
+
+Let $L=R-s$ and let $z=-\sum_{r=1}^s x(A_r)/L$ for the prescribed frames.
+We seek $L$ further frames with mean profile $z$. Put $\delta=ms/L<1$.
+Choose a permutation-invariant Borel probability on $X$ with full support
+by symmetrizing positive masses summing to one on a countable dense set.
+Its mean profile is zero. Give it weight $1-\delta$ and give the cycle
+distribution of each $A_r$ weight $m/L$. By \eqref{eq:cycle} the resulting
+probability has mean profile $z$.
+
+Apply Kane's equal-weight design theorem \cite[\S\S2--3, Theorem~4,
+p.~5]{kane} to the span of the coordinates of $x-z$. These functions
+are continuous, bounded and centered. Their span has dimension $M\le m$.
+If $M=0$, any $L$ points suffice. Otherwise, for a nonzero member
+$f=g-a$, where $g(A)=\ell(x(A))$ for a linear
+functional $\ell$ and $a=\ell(z)$, write $\max g=P$ and $\min g=-Q$.
+Both $P,Q$ are positive by permutation averaging. Applying
+\eqref{eq:cycle} at a maximizer gives $P\le mQ$. Also $a\ge-\delta Q$
+by the mixture construction. Hence Kane's parameter $K$ satisfies
+\[
+  K+1=\sup_{f\ne0}\frac{P+Q}{Q+a}\le\frac{m+1}{1-\delta}.
+\]
+Since $L(1-\delta)=L-ms\ge m^2>m^2-1$, we have
+$L>(M-1)(K+1)$. Kane supplies $L$ points, allowing repetitions,
+with mean profile $z$.
+Their sum cancels the prescribed profiles.
+\end{proof}
+
+\section{Consequences}
+\begin{corollary}
+For $2\le D\le N-2$ and $R\ge m^2$ with $m=N(N-3)/2$, there are $N$
+equichordal tight fusion frame subspaces of dimension $R$ in
+$\mathbb F^{DR}$ with diagonal cross-Gram matrices in suitable bases.
+\end{corollary}
+\begin{proof}
+Take $s=0$ in Theorem~\ref{thm:completion}. As in
+\cite[Theorem~3.4(g), p.~10]{bfjm}, for each label $i$ take the direct
+sum of its $R$ lines in separate copies of $\mathbb F^D$. Their
+orthogonal projections sum over $i$ to $(N/D)I$. The cross-Gram
+matrices between distinct labels are diagonal with entries
+$\langle a_{r,i},a_{r,j}\rangle$. Their squared Frobenius norm is
+$Rc$, so the squared chordal distances all equal $R(1-c)$.
+\end{proof}
+
+\newpage
+\begin{corollary}
+For $N=5$ and $D=2$ or $3$, the possible counts over either field
+are exactly the integers $R\ge2$.
+\end{corollary}
+\begin{proof}
+For $D=2$, two real layers are given in
+\cite[Example~4.4, pp.~24--25]{bfjm}. For the three-layer question
+there, use the construction in the separate formal result linked below.
+In each layer take $(1,0)$ and four columns
+$(\sqrt{3/8},\pm\sqrt{5/8})$. Use the three sign rows
+$(+,-,-,+)$, $(+,-,+,-)$ and $(+,+,-,-)$.
+Balance gives frame operator $(5/2)I$. Every two sign columns agree once,
+so their mean squared inner product is $(1+2/16)/3=3/8$, also the value
+against the first column. Stacking twos and threes gives all $R\ge2$.
+One layer is impossible by the stratified Gerzon bound
+\cite[Theorem~4.1(b), p.~21]{bfjm}, which gives $N\le4$ even over
+$\mathbb C$. Layerwise Naimark complementation in both directions
+\cite[Theorem~4.1(c), p.~22]{bfjm} transfers the conclusion to $D=3$.
+\end{proof}
+
+\section{Proof coverage}
+\begingroup\raggedright
+In \href{https://github.com/the-omega-institute/trureturing/blob/3d55d2eb10c7ff177e7a29097b907652bea3b710/D5/S3/QuantumBounds/Designs/StratifiedTightFrames/Problem43.lean#L92}{\texttt{Problem43.lean}},
+\texttt{Problem43.result} proves Theorem~\ref{thm:main}, including the
+common threshold and the stated average.
+\href{https://github.com/the-omega-institute/trureturing/blob/3d55d2eb10c7ff177e7a29097b907652bea3b710/D5/S3/QuantumBounds/Designs/StratifiedTightFrames/Assembly.lean#L35}{\texttt{Assembly.lean}}
+gives eventual existence in a nonempty compact path-connected
+permutation-invariant frame family in
+\texttt{eventual\_suntf\_of\_compact\_invariant}.
+\href{https://github.com/the-omega-institute/trureturing/blob/3d55d2eb10c7ff177e7a29097b907652bea3b710/D5/S3/QuantumBounds/Designs/StratifiedTightFrames/Boundary.lean#L31}{\texttt{Boundary.lean}}
+gives square frames and real simplices at every positive count in
+\texttt{exists\_suntf\_square} and \texttt{exists\_suntf\_real\_simplex}.
+The separate \href{https://github.com/the-omega-institute/trureturing/blob/3d55d2eb10c7ff177e7a29097b907652bea3b710/D5/S3/QuantumBounds/Designs/StratifiedTightFrameTwoFiveThree.lean#L56}{three-layer
+theorem} negates nonexistence by verifying the real witness above.
+The perturbation proof, the completion bound and the corollaries have
+written proofs. Integer checks of \eqref{eq:sum} on signed quadrilaterals
+and rank computations modulo $101$ cover $4\le N\le10$.\par
+\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{bfjm} W. J. Brinkley, M. Fickus, J. Jasper, and D. G. Mixon,
+\emph{Incoherent filter banks}, \href{https://arxiv.org/abs/2610.05302v1}{arXiv:2610.05302v1} (2026).
+\bibitem{cms} J. Cahill, D. G. Mixon, and N. Strawn,
+\emph{Connectivity and irreducibility of algebraic varieties of finite unit norm tight frames},
+\href{https://arxiv.org/abs/1311.4748v2}{arXiv:1311.4748v2} (2016).
+\bibitem{fm} Y. Filmus and E. Mossel,
+\emph{Harmonicity and invariance on slices of the Boolean cube},
+\href{https://arxiv.org/abs/1507.02713v5}{arXiv:1507.02713v5} (2019).
+\bibitem{kane} D. M. Kane,
+\emph{Small designs for path connected spaces and path connected homogeneous spaces},
+\href{https://arxiv.org/abs/1112.4900v3}{arXiv:1112.4900v3} (2012).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
